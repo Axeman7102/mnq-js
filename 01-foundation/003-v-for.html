@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>循环渲染</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.v-for 指令的基本格式为 item in list
+        2.使用 (item,index) in list 可以获取元素的下标
+        3.使用 item in handle(list) 可以预先处理列表元素后再循环渲染
+    -->
+</head>
+<body>
+<div id="app">
+    <h1>未过滤</h1>
+    <div v-for="item in arr">{{item}}</div>
+    <h1>已过滤</h1>
+    <div v-for="item in handle(arr)">{{item}}</div>
+
+    <button @click="reverseItem">反转</button>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+    Vue.onMounted();
+    const config = {
+        setup() {
+            let arr = ref(['苹果', '梨子', '桃', '葡萄'])
+
+            let handle = () => {
+                return arr.value.filter(item => item !== '桃')
+            }
+
+            let reverseItem = () => {
+                arr.value.reverse()
+            }
+
+            return {arr, handle,reverseItem}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

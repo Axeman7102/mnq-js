@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板插值和属性插值</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        0.setup()函数返回的是vue组件，一个值可以进行插值，前提是这个值是组件的属性（可以是字段，也可以是方法）
+        1.对于标签内部的内容部分插值使用{{prop}}
+        2.对于标签的属性插值使用 v-bind:id="id1" 或者简写为 :id="id1"
+    -->
+</head>
+<body>
+<div id="app">
+    <div>
+        {{count}}
+    </div>
+    <button @click="add">累加</button>
+    <div v-bind:style="color">属性插值</div>
+    <div :style="color">属性插值2</div>
+    <button @click="changeColor">变更颜色</button>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    Vue.onMounted();
+    const config = {
+        setup() {
+            let count = ref(0)
+            let color = ref("color:red")
+            let add = () => {
+                count.value++
+            }
+
+            function changeColor() {
+                if (color.value.includes("red"))
+                    color.value = "color:blue"
+                else
+                    color.value = "color:red"
+            }
+
+            return {count, add, color, changeColor}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

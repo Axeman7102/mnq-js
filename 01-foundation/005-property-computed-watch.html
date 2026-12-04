@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算属性</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.计算属性（常规的响应式属性属于存储属性）：大多数情况下，我们可以直接把组件的属性数据直接渲染到HTML元素上，但是如果需要计算，可以使用计算属性或者属性侦听器
+        2.计算属性和方法的区别：计算属性会缓存值，内联方法每次都会被调用
+        3.属性侦听器watch
+    -->
+</head>
+<body>
+<div id="app">
+    <h1>{{count}}</h1>
+    <h1>{{size}}</h1>
+    <button @click="add">Add</button>
+    <br/>
+
+    <div v-if="show">出现的时候说明值大于10了</div>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref, computed, watch} = Vue;
+
+    Vue.onMounted();
+    const config = {
+        setup() {
+            //01
+            let count = ref(0)
+            let show = ref(false)
+            let add = () => {
+                count.value++
+            }
+            let size = computed(() => {
+                return count.value < 10 ? "小" : "大"
+            })
+
+            /**
+             * 第一个参数是属性名，第二个是一个处理函数
+             */
+            watch(count, (newVal, oldVal) => {
+                show.value = newVal > 10
+            })
+            return {count, add, size,show}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

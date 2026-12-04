@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>条件渲染</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.条件渲染有两种方式，v-if="show" 或者 v-show="show"，这个指令作用在具体的HTML标签上。
+        2.如果想同时对多个元素进行渲染控制，可以使用外层div元素或者template元素。区别：使用div的话，div元素会被渲染出来，但是template不会
+        3.v-if和v-show区别：v-if 是实际有侦听器在进行渲染，而v-show指令只是简单地通过切换元素CSS样式表中的display属性来实现展示效果。
+    -->
+</head>
+<body>
+<div id="app">
+    <h1 v-if="vIf">信息1</h1>
+    <h2 v-show="vShow">信息2</h2>
+
+    <button @click="vIfChange">VIF</button>
+    <button @click="vShowChange">VSHOW</button>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    Vue.onMounted();
+    const config = {
+        setup() {
+            let vShow = ref(true)
+            let vIf = ref(true)
+
+            function vIfChange() {
+                vIf.value = !vIf.value
+            }
+
+            let vShowChange = () => {
+                vShow.value = !vShow.value
+            }
+
+            return {vShow, vIfChange, vShowChange, vIf}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computed</title>
+    <script src="../lib/vue.global.js"></script>
+</head>
+<body>
+<div id="app">
+    <form @submit.prevent="addTask">
+        <input type="text" v-model="taskMessage">
+        <button type="submit">Add</button>
+    </form>
+
+    <ol>
+        <li v-for="(item,index) in todoList">
+            {{item}}
+            <button @click="removeTask(index)">Remove</button>
+        </li>
+    </ol>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+    Vue.onMounted();
+    const config = {
+        setup() {
+            let todoList = ref([])
+            let taskMessage = ref("")
+            let addTask = () => {
+                if (taskMessage.value.trim() === "") {
+                    alert("请输入内容")
+                    return
+                }
+                todoList.value.push(taskMessage.value.trim())
+                taskMessage.value = "";
+            }
+
+            let removeTask = (index) => {
+                todoList.value.splice(index, 1)
+            }
+
+            return {todoList, taskMessage, addTask, removeTask}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

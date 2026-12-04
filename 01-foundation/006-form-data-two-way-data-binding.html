@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表单双向数据绑定</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        v-model 叫“双向数据绑定”，是因为它在数据层和视图层之间建立了自动同步关系：
+        1.数据 → 视图：数据变了，输入框/组件显示自动更新；
+        2.视图 → 数据：用户输入或组件内部触发更新时，绑定的数据自动更新。
+    -->
+</head>
+<body>
+<div id="app">
+    text：<input type="text" v-model="textMsg"/>
+    <div>{{textMsg}}</div>
+
+
+    textarea：<textarea v-model="textareaMsg"></textarea>
+    <div>{{textareaMsg}}</div>
+
+    <!--
+        1.如果只有一个复选框，在使用v-model指令进行数据绑定时，可以直接将其绑定为布尔值，代表复选框是否被选中
+        2.如果是成组的复选框时，可以绑定为数组，数组的元素对应选中的value
+    -->
+
+    <input type="checkbox" v-model="checkboxMsgBool"> 是否打开开关
+    <div>{{checkboxMsgBool}}</div>
+
+    <input type="checkbox" v-model="checkboxMsgList" value="足球"/>足球
+    <input type="checkbox" v-model="checkboxMsgList" value="篮球"/>篮球
+    <input type="checkbox" v-model="checkboxMsgList" value="排球"/>足球
+    <div>{{checkboxMsgList}}</div>
+
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    Vue.onMounted();
+    const config = {
+        setup() {
+            let textMsg = ref("")
+            let textareaMsg = ref("")
+            let checkboxMsgBool = ref(false)
+            let checkboxMsgList = ref([])
+            return {textMsg, textareaMsg, checkboxMsgBool, checkboxMsgList}
+        }
+    }
+
+    createApp(config).mount("#app");
+</script>
+</html>

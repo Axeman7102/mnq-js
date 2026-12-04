@@ -93,7 +93,8 @@
     * async+await的Promise语法糖：
     * async 函数永远返回 Promise。return 1 等价于 return Promise.resolve(1)；内部抛错等价于返回被 reject 的 Promise。
     * await 只能在 async 函数体内使用（ES Module 支持顶层 await，CommonJS 不行）。
-    * await 会暂停当前 async 函数，但不阻塞主线程。函数执行到 await 时交出控制权，Promise settled 后剩余代码作为微任务恢复执行。
+    * await 会暂停当前 async 函数，但不阻塞主线程。函数执行到 await 时交出控制权，Promise settled 后剩余代码作为微任务恢复执行，
+    * (注意)然后提取其最终值（fulfilled value）或抛出其拒绝原因（rejection reason）
     *
     * 每个 await 都是一个断点，断点后面的代码会被挂到对应 Promise 的后续处理里,这样使用await书写的代码就能对应到上面的then链式的形式上
     * 这意味着await有两层处理(使用await的作用就是将其后的代码包装成一个Promise)：
