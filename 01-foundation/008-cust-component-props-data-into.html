@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>组件数据流动</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.在Vue中，数据的流向是单向的，从父组件流向子组件，父组件可以更新数据，并实时更新子组件，但是子组件不可以更新父组件传递进来的数据。
+        2.对于确实有需要修改父组件数据的场景，通过修改动作回调到父组件执行
+        3.父组件向子组件传递数据通过 外部属性的方式进行传递，props：
+            3.1 在子组件的模板中，直接使用属性名可使用插值的方式进行引用
+            3.2 在子组件的setup方法中，第一个参数可使用props进行引用
+    -->
+</head>
+<body>
+<div id="app">
+    <alert-com title="按钮1"></alert-com>
+    <alert-com title="按钮2"></alert-com>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue
+
+    const alertCom = {
+        props: ["title"],
+        setup(props, ctx) {
+            let count = ref(0)
+
+            let click = () => {
+                alert(props.title + count.value++)
+            }
+            return {count, click}
+        },
+        template: `
+          <div>
+            <button @click="click">{{title}}</button>
+          </div>`
+    }
+    let app = createApp({})
+
+    app.component('alert-com', alertCom)
+    app.mount("#app")
+</script>
+</html>

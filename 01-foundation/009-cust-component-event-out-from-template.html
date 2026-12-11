@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>组件事件外送</title>
+    <script src="../lib/vue.global.js"></script>
+
+    <!--
+        1.在模板中发送组件事件到父组件，并传递参数
+        2.注意，内部发送出的组件时间，在外部要通过@event-name 使用外部父组件的函数进行接受处理
+    -->
+</head>
+<body>
+<div id="app">
+    <alert-com title="按钮1" @inner-click="myFunc"></alert-com>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    const config = {
+        setup() {
+            function myFunc(param) {
+                alert(param + "parent function!")
+            }
+
+            return {myFunc}
+        }
+    }
+
+    const alertCom = {
+        props: ["title"],
+        setup() {
+
+        },
+        template: `
+          <div>
+            <button @click="$emit('inner-click',title)">{{ title }}</button>
+          </div>`
+    }
+
+    let app = createApp(config)
+    app.component('alert-com', alertCom)
+    app.mount("#app")
+</script>
+</html>

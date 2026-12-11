@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1. 子组件的事件可以从setup方法中发起。
+        2. 到目前为止，props和事件都可以直接在模板中处理，也可以在setup方法中处理，通过props和context参数
+    -->
+</head>
+<body>
+<div id="app">
+    <alert-com title="按钮1" @my-click="myFunc"></alert-com>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    const config = {
+        setup() {
+            function myFunc(param) {
+                alert(param + "parent function!")
+            }
+
+            return {myFunc}
+        }
+    }
+
+    const alertCom = {
+        props: ["title"],
+        emits: ["my-click"],
+        setup(props, ctx) {
+            function alertClick() {
+                ctx.emit("my-click", props.title);
+            }
+
+            return {alertClick}
+        },
+        template: `
+          <div>
+            <button @click="alertClick">{{ title }}</button>
+          </div>
+        `
+    }
+    let app = createApp(config)
+    app.component("alert-com", alertCom)
+
+    app.mount("#app");
+</script>
+</html>

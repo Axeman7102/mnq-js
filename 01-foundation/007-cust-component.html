@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>组件定义</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.自定义组件的方式，写config的方式和之前定义根组件的config书写方式一样
+        2.注意下面例子里，根组件 let app = createApp({}) 的config为一个空对象
+    -->
+</head>
+<body>
+<div id="app">
+    <alert-com></alert-com>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue
+
+    const alertCom = {
+        setup() {
+            let count = ref(0)
+
+            let click = () => {
+                alert(count.value++)
+            }
+            return {count, click}
+        },
+        template: `<div>
+          <button @click="click">Click</button></div>`
+    }
+    let app = createApp({})
+
+    app.component('alert-com', alertCom)
+    app.mount("#app")
+</script>
+</html>
