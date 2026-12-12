@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>v-model拆解</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.v-model用于输入组件的双向绑定
+        2.实际上v-model维护了两个方向的值的绑定，首先维护组件的value（这个值其实就是展示的值）通过v-bind和组件属性绑定，其次是监听input事件，当
+        输入值变更时维护到属性值。相当于手动维护了两个方向上的变更。从这个思路延伸出自定义组件的双向数据绑定操作。
+    -->
+</head>
+<body>
+<!--使用v-model版本-->
+<!--
+<div id="app">
+    <input v-model="inputText">
+    {{inputText}}
+
+    <div>
+        <button @click="clear">清空属性</button>
+    </div>
+</div>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+    const config = {
+        setup() {
+
+            let clear = () => {
+                inputText.value = "";
+            }
+            let inputText = ref("")
+            return {inputText, clear}
+        }
+    }
+    createApp(config).mount("#app");
+</script>
+-->
+<div id="app">
+    <input v-model="textMsg">
+    <input type="text" :value="inputText" @input="inputTextChange"/>
+    {{inputText}}
+
+
+</div>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+    const config = {
+        setup() {
+            function inputTextChange(e) {
+                inputText.value = e.target.value
+            }
+
+            let inputText = ref("")
+            return {inputText, inputTextChange}
+        }
+    }
+    createApp(config).mount("#app");
+</script>
+</body>
+</html>

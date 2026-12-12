@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义组件的v-model</title>
+    <script src="../lib/vue.global.js"></script>
+</head>
+<body>
+<div id="app">
+    <my-input v-model="inputText"></my-input>
+    <!--
+        上面代码等价于：
+        <my-input :modelValue="inputText" @update:modelValue="value => inputText =value">
+        </my-input>
+
+        (1)将内部可输入元素的值绑定到modelValue属性上。
+        (2)当内部元素的值发生变化时，触发update:modelValue自定义事件，并将改变后的数据传递出去。
+        我们也可以这样理解，所有支持v-model指令的组件默认都会提供一个名为modelValue的属性，而组件内部的内容发生变化后，
+        向外传递的事件为'update:modelValue'，并且在事件传递时会将组件内容作为参数进行传递。
+    -->
+    {{inputText}}
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    const config = {
+        setup() {
+            const inputText = ref("")
+            return {inputText}
+        }
+    }
+
+    let inputCom = {
+        props: ["modelValue"],
+        emits: ["update:modelValue"],
+        setup(props, context) {
+            let action = (event) => {
+                context.emit("update:modelValue", event.target.value)
+            }
+            return {action}
+        },
+        template: `
+          <div>
+            <span>输入框：</span>
+            <input type="text" :value="modelValue" @input="action"/>
+          </div>
+        `
+    }
+    const app = createApp(config)
+    app.component("my-input", inputCom)
+    app.mount("#app")
+</script>
+</html>
