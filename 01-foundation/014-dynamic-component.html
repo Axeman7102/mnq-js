@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computed</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.通过component标签的:is="page"属性，来切换显示的组件
+    -->
+</head>
+<body>
+<div id="app">
+    <label>
+        <input type="radio" value="page1" v-model="page"/> 页面1
+    </label>
+    <label>
+        <input type="radio" value="page2" v-model="page"/> 页面2
+    </label>
+    <component :is="page"></component>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    const config = {
+        setup() {
+            let page = ref("page1");
+            return {page}
+        }
+    }
+
+    const page1 = {
+        template: `
+            <div style="border-width: 10px;border-style:solid;border-color:green">page1</div>
+        `
+    }
+
+    const page2 = {
+        template: `
+            <div style="border-width: 10px;border-style:solid;border-color:blue">page2</div>
+        `
+    }
+    const app = createApp(config)
+    app.component('page1', page1)
+    app.component('page2', page2)
+    app.mount("#app");
+</script>
+</html>

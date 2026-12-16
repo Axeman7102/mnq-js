@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态开关整合</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1. 一个综合经典例子，整合插值、v-bind,插值,组件，组件属性，组件时间外传的综合例子
+    -->
+</head>
+<body>
+<div id="app">
+    <switch-com btn-color="yellow" bg-color="red" @switch-change="sChange"></switch-com>
+    {{statusTxt}}
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref, computed} = Vue;
+
+    const config = {
+        setup() {
+            const isOpen = ref(false)
+            const sChange = (status) => {
+                isOpen.value = status;
+            }
+            const statusTxt = computed(() => {
+                return `开关状态：${isOpen.value ? "开" : "关"}`
+            })
+            return {isOpen, sChange, statusTxt}
+        }
+    }
+
+    const switchCom = {
+        //组件属性
+        props: ["btnColor", "bgColor"],
+        emits: ['switchChange'],
+        setup(props, ctx) {
+            const isOpen = ref(false)
+            const left = ref("0")
+            const switchClick = () => {
+                isOpen.value = !isOpen.value
+                left.value = isOpen.value ? "25px" : "0px"
+                //发送事件，将开关的值通过参数传递出去
+                ctx.emit("switchChange", isOpen.value)
+            }
+            const btnCss = computed(() => {
+                return `
+                position: absolute;
+                width: 30px;
+                height: 30px;
+                left:${left.value};
+                border-radius: 50%;
+                background-color: ${props.btnColor};`
+            })
+
+            const bgCss = computed(() => {
+                return `
+                position: relative;
+                border-color: red;
+                border-width: 2px;
+                border-style: solid;
+                width:55px;
+                height: 30px;
+                border-radius: 30px;
+                background-color: ${isOpen.value ? props.bgColor : "white"};`
+            })
+
+            return {isOpen, switchClick, left, btnCss, bgCss}
+        },
+        template: `
+          <div :style="bgCss" @click="switchClick">
+            <div :style="btnCss"></div>
+          </div>
+        `
+    }
+    const app = createApp(config)
+    app.component("switch-com", switchCom)
+    app.mount("#app");
+</script>
+</html>

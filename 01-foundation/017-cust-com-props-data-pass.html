@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>组件数据注入</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.父组件通过provide来进行组件参数的提交，子组件通过inject来进行参数的注入，注意这些操作必须在setup()方法中进行
+    -->
+</head>
+<body>
+<div id="app">
+    <my-list :count="5"></my-list>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref, provide, inject} = Vue;
+
+    const config = {
+        setup() {
+            return {}
+        }
+    }
+    const listCom = {
+        props: {
+            count: Number
+        },
+        setup(props) {
+            provide("listCount", props.count);
+        },
+        template: `
+          <div style="border: solid red 10px">
+            <my-item v-for="i in count" :index="i"></my-item>
+          </div>
+        `
+    }
+
+    const itemCom = {
+        props: {
+            index: Number
+        },
+        template: `
+          <div>
+            <my-label :index="index"></my-label>
+          </div>
+        `
+    }
+    const labelCom = {
+        props: {
+            index: Number
+        },
+        setup() {
+            const listCount = ref(0)
+            listCount.value = inject("listCount")
+            return {listCount}
+        },
+        template: `
+          <div style="border:solid red 10px">
+            <label>{{ index }}/{{ listCount.value }}</label>
+          </div>
+        `
+    }
+    const app = createApp(config)
+    app.component("my-list", listCom)
+    app.component("my-item", itemCom)
+    app.component("my-label", labelCom)
+    app.mount("#app");
+</script>
+</html>

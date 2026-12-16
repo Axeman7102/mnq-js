@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>props 属性字段约束</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.默认情况在，通过属性传递参数时，会被解析为字符串，当传递数值类型的字段时，需要使用v-bind语法进行传递。
+        2.如果props是字段列表，表示没有任何约束。如果是对象，可以设置一些约束
+        3.props的属性是只读的
+    -->
+</head>
+<body>
+<div id="app">
+    <count-com :count="5"></count-com>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref, computed} = Vue;
+
+    const config = {
+        setup() {
+            return {}
+        }
+    }
+
+    const countCom = {
+        //props:["count"],
+        props: {
+            count: {
+                type: Number,
+                default: 1,
+                required: false
+            }
+        },
+        setup(props, context) {
+            const accCount = ref(0)
+            const innerCount = computed(() => {
+                return accCount.value + props.count
+            })
+            const click = () => {
+                accCount.value++
+            }
+            return {accCount, innerCount, click}
+        },
+        template: `
+          <button @click="click">点击</button>
+          <div>{{ innerCount }}</div>
+        `
+    }
+
+
+    const app = createApp(config)
+    app.component("count-com", countCom)
+    app.mount("#app")
+</script>
+</html>

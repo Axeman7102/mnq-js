@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computed</title>
+    <script src="../lib/vue.global.js"></script>
+    <!--
+        1.组件的默认插槽和具名插槽
+    -->
+</head>
+<body>
+<div id="app">
+    <com1>组件内部</com1>
+    <com2>
+        <template #header>
+            头部内容
+        </template>
+        <template #main>
+            页面部分
+        </template>
+        <template #footer>
+            页脚部分
+        </template>
+    </com2>
+</div>
+</body>
+<script type="text/javascript">
+    const {createApp, ref} = Vue;
+
+    const config = {
+        setup() {
+            return {}
+        }
+    }
+
+    //默认插槽
+    const com1 = {
+        template: `
+            <div style="border-style: solid;border-color:red;border-width: 10px">
+            <slot>插槽的默认内容</slot>
+            </div>
+        `
+    }
+    const com2 = {
+        template: `
+        <div style="border-style: solid;border-color:red;border-width: 10px">
+            <slot name="header"></slot>
+            <slot name="main"></slot>
+            <slot name="footer"></slot>
+        </div>`
+    }
+
+    const app = createApp(config)
+    app.component("com1", com1)
+    app.component("com2", com2)
+    app.mount("#app");
+</script>
+</html>
